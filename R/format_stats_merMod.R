@@ -113,11 +113,9 @@ format_stats.merMod <- function(
   z_value <- format_num(z, digits = digits, pzero = TRUE)
 
   # Build label
-  stat_label <- dplyr::case_when(
-    !italics & identical(type, "md") ~
-      "\u03B2",
-    !italics & identical(type, "latex") ~
-      "\\textbeta",
+  stat_label <- .case_when(
+    !italics & identical(type, "md") ~ "\u03B2",
+    !italics & identical(type, "latex") ~ "\\textbeta",
     italics & identical(type, "md") ~
       format_chr("\u03B2", italics = TRUE, type = "md"),
     italics & identical(type, "latex") ~

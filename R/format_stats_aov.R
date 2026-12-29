@@ -87,19 +87,18 @@ format_stats.aov <- function(
 
   # Build label
   statlab <- "F"
-  stat_label <- dplyr::case_when(
+  stat_label <- .case_when(
     !italics ~ paste0(statlab),
     identical(type, "md") ~ paste0("_", statlab, "_"),
     identical(type, "latex") ~ paste0("$", statlab, "$")
   )
-  stat_label <- dplyr::case_when(
-    identical(dfs, "par") ~
-      paste0(stat_label, "(", df1, ", ", df2, ")"),
+  stat_label <- .case_when(
+    identical(dfs, "par") ~ paste0(stat_label, "(", df1, ", ", df2, ")"),
     identical(dfs, "sub") & identical(type, "md") ~
       paste0(stat_label, "~", df1, ",", df2, "~"),
     identical(dfs, "sub") & identical(type, "latex") ~
       paste0(stat_label, "$_{", df1, ",", df2, "}$"),
-    .default = stat_label
+    TRUE ~ stat_label
   )[1]
 
   # Create statistics string

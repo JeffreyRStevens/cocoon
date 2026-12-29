@@ -25,10 +25,10 @@ format_chisq <- function(
 ) {
   # Format numbers
   stat_value <- format_num(x$statistic, digits = digits)
-  df <- dplyr::case_when(
+  df <- .case_when(
     round(x$parameter, 1) == round(x$parameter) ~
       format_num(x$parameter, digits = 0),
-    .default = format_num(x$parameter, digits = digits)
+    TRUE ~ format_num(x$parameter, digits = digits)
   )
   n <- sum(x$observed)
   pvalue <- format_p(
@@ -41,21 +41,21 @@ format_chisq <- function(
 
   # Build label
 
-  stat_label <- dplyr::case_when(
+  stat_label <- .case_when(
     !italics & identical(type, "md") ~ "\u03C7\U00B2",
     !italics & identical(type, "latex") ~ "\\textchi$^{2}$",
     identical(type, "md") ~ "\uD835\uDF12\U00B2",
     identical(type, "latex") ~
-      format_chr("\\chi^{2}", italics = italics, type = type),
+      format_chr("\\chi^{2}", italics = italics, type = type)
   )
 
-  stat_label <- dplyr::case_when(
+  stat_label <- .case_when(
     identical(dfs, "par") ~ paste0(stat_label, "(", df, ")"),
     identical(dfs, "sub") & identical(type, "md") ~
       paste0(stat_label, "~", df, "~"),
     identical(dfs, "sub") & identical(type, "latex") ~
       paste0(stat_label, "$_{", df, "}$"),
-    .default = stat_label
+    TRUE ~ stat_label
   )[1]
 
   # Create statistics string
@@ -110,7 +110,7 @@ format_corr <- function(x, digits, pdigits, pzero, full, italics, type, ...) {
   check_match(type, c("md", "latex"))
 
   # Format numbers
-  corr_method <- dplyr::case_when(
+  corr_method <- .case_when(
     grepl("Pearson", x$method) ~ "pearson",
     grepl("Kendall", x$method) ~ "kendall",
     grepl("Spearman", x$method) ~ "spearman"
@@ -131,7 +131,7 @@ format_corr <- function(x, digits, pdigits, pzero, full, italics, type, ...) {
   )
 
   # Build label
-  stat_label <- dplyr::case_when(
+  stat_label <- .case_when(
     !italics & identical(corr_method, "pearson") ~ "r",
     !italics & identical(corr_method, "spearman") & identical(type, "md") ~
       "\u03C1",
@@ -196,7 +196,7 @@ format_ttest <- function(
   type
 ) {
   # Format numbers
-  ttest_method <- dplyr::case_when(
+  ttest_method <- .case_when(
     grepl("t-test", x$method) ~ "student",
     grepl("Wilcoxon", x$method) ~ "wilcoxon"
   )
@@ -209,10 +209,10 @@ format_ttest <- function(
       mean_value <- format_num(x$estimate, digits = digits)
     }
     cis <- format_num(x$conf.int, digits = digits)
-    df <- dplyr::case_when(
+    df <- .case_when(
       round(x$parameter, 1) == round(x$parameter) ~
         format_num(x$parameter, digits = 0),
-      .default = format_num(x$parameter, digits = digits)
+      TRUE ~ format_num(x$parameter, digits = digits)
     )
     statlab <- "t"
   } else {
@@ -232,23 +232,23 @@ format_ttest <- function(
   )
 
   # Build label
-  stat_label <- dplyr::case_when(
+  stat_label <- .case_when(
     !italics ~ paste0(statlab),
     identical(type, "md") ~ paste0("_", statlab, "_"),
     identical(type, "latex") ~ paste0("$", statlab, "$")
   )
-  stat_label <- dplyr::case_when(
+  stat_label <- .case_when(
     identical(dfs, "par") ~ paste0(stat_label, "(", df, ")"),
     identical(dfs, "sub") & identical(type, "md") ~
       paste0(stat_label, "~", df, "~"),
     identical(dfs, "sub") & identical(type, "latex") ~
       paste0(stat_label, "$_{", df, "}$"),
-    .default = stat_label
+    TRUE ~ stat_label
   )[1]
 
   # Create statistics string
   if (full) {
-    mean_label <- dplyr::case_when(
+    mean_label <- .case_when(
       identical(mean, "abbr") ~
         paste0(format_chr("M", italics = italics, type = type), " = "),
       identical(mean, "word") ~
@@ -367,7 +367,7 @@ format_bf <- function(
 
   # Format Bayes factor
   if (is.null(cutoff)) {
-    bf_value <- dplyr::case_when(
+    bf_value <- .case_when(
       bf >= 1000 ~ format_scientific(bf, digits = digits1, type = type),
       bf <= 1 / 10^digits2 ~
         format_scientific(
@@ -379,7 +379,7 @@ format_bf <- function(
       bf < 1 ~ format_num(bf, digits = digits2)
     )
   } else {
-    bf_value <- dplyr::case_when(
+    bf_value <- .case_when(
       bf >= cutoff ~ format_num(cutoff, digits = 0),
       bf <= 1 / cutoff &
         format_num(1 / cutoff, digits = digits2) ==
@@ -390,11 +390,11 @@ format_bf <- function(
       bf >= 1 & bf <= cutoff ~ format_num(bf, digits = digits1),
       bf < 1 & bf >= 1 / cutoff ~ format_num(bf, digits = digits2)
     )
-    operator <- dplyr::case_when(
+    operator <- .case_when(
       bf > cutoff ~ " > ",
       bf < 1 / cutoff ~ " < ",
       bf < 1 / 1 / 10^digits2 ~ " < ",
-      .default = operator
+      TRUE ~ operator
     )
   }
   paste0(bf_lab, operator, bf_value)
@@ -480,7 +480,7 @@ format_p <- function(
   cutoff <- as.numeric(paste0("1e-", digits))
   operator <- ifelse(label != "" & x < cutoff, " < ", operator)
   ## Format pvalue
-  pvalue <- dplyr::case_when(
+  pvalue <- .case_when(
     x < cutoff & pzero ~ as.character(as.numeric(paste0("1e-", digits))),
     x < cutoff & !pzero ~
       sub("0\\.", "\\.", as.character(as.numeric(paste0("1e-", digits)))),

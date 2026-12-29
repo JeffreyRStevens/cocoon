@@ -8,7 +8,7 @@ build_string <- function(
   pvalue,
   full
 ) {
-  dplyr::case_when(
+  .case_when(
     full & !is.null(mean_label) & !is.null(mean_value) & !is.null(cis) ~
       paste0(
         mean_label,

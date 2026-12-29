@@ -19,7 +19,7 @@ format_num <- function(x, digits = 1, pzero = TRUE) {
   check_number_whole(digits, min = 0)
 
   # Format number
-  dplyr::case_when(
+  .case_when(
     !pzero ~ sub("0\\.", "\\.", formatC(x, digits = digits, format = "f")),
     pzero ~ formatC(x, digits = digits, format = "f")
   )
@@ -50,23 +50,25 @@ format_scientific <- function(x, digits = 1, type = "md") {
   # Format number
   num <- formatC(x, digits = digits, format = "e")
   num <- gsub("e\\+00$", "", num)
-  num <- dplyr::case_when(
+  num <- .case_when(
     identical(type, "md") ~ gsub("e\\+0?(\\d+)", "\u00D710^\\1^", num),
-    identical(type, "latex") ~ gsub(
-      "e\\+0?(\\d+)$",
-      " \\\\times 10\\^\\{\\1\\}",
-      num
-    ),
-    .default = num
+    identical(type, "latex") ~
+      gsub(
+        "e\\+0?(\\d+)$",
+        " \\\\times 10\\^\\{\\1\\}",
+        num
+      ),
+    TRUE ~ num
   )
-  num <- dplyr::case_when(
+  num <- .case_when(
     identical(type, "md") ~ gsub("e\\-0?(\\d+)", "\u00D710^-\\1^", num),
-    identical(type, "latex") ~ gsub(
-      "e\\-0?(\\d+)$",
-      " \\\\times 10\\^\\{-\\1\\}",
-      num
-    ),
-    .default = num
+    identical(type, "latex") ~
+      gsub(
+        "e\\-0?(\\d+)$",
+        " \\\\times 10\\^\\{-\\1\\}",
+        num
+      ),
+    TRUE ~ num
   )
   num
 }
@@ -94,7 +96,7 @@ format_chr <- function(x, italics = TRUE, type = "md") {
   check_string(x)
   check_bool(italics)
   check_match(type, c("md", "latex"))
-  dplyr::case_when(
+  .case_when(
     italics & type == "md" ~ paste0("_", x, "_"),
     italics & type == "latex" ~ paste0("$", x, "$"),
     !italics ~ x
@@ -120,10 +122,10 @@ format_sub <- function(subscript = NULL, type = "md") {
   # Check arguments
   check_string(subscript, allow_null = TRUE)
   check_match(type, c("md", "latex"))
-  dplyr::case_when(
+  .case_when(
     subscript == "" ~ "",
     !is.null(subscript) & type == "md" ~ paste0("~", subscript, "~"),
     !is.null(subscript) & type == "latex" ~ paste0("$_{", subscript, "}$"),
-    .default = ""
+    TRUE ~ ""
   )
 }

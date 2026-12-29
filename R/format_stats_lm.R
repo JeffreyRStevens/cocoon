@@ -95,7 +95,7 @@ format_stats.lm <- function(
     p_value <- stats::pf(f[1], f[2], f[3], lower.tail = FALSE)
 
     # Build label
-    r2_label <- dplyr::case_when(
+    r2_label <- .case_when(
       italics & identical(type, "md") ~
         paste0(format_chr("R", italics = italics, type = type), "^2^"),
       identical(type, "latex") ~
@@ -104,19 +104,18 @@ format_stats.lm <- function(
     r2_value <- format_num(r2, digits = digits)
 
     fstatlab <- "F"
-    fstat_label <- dplyr::case_when(
+    fstat_label <- .case_when(
       !italics ~ paste0(fstatlab),
       identical(type, "md") ~ paste0("_", fstatlab, "_"),
       identical(type, "latex") ~ paste0("$", fstatlab, "$")
     )
-    fstat_label <- dplyr::case_when(
-      identical(dfs, "par") ~
-        paste0(fstat_label, "(", df1, ", ", df2, ")"),
+    fstat_label <- .case_when(
+      identical(dfs, "par") ~ paste0(fstat_label, "(", df1, ", ", df2, ")"),
       identical(dfs, "sub") & identical(type, "md") ~
         paste0(fstat_label, "~", df1, ",", df2, "~"),
       identical(dfs, "sub") & identical(type, "latex") ~
         paste0(fstat_label, "$_{", df1, ",", df2, "}$"),
-      .default = fstat_label
+      TRUE ~ fstat_label
     )[1]
     fstat_value <- format_num(f_stat, digits = digits, pzero = TRUE)
     pvalue <- format_p(
@@ -152,7 +151,7 @@ format_stats.lm <- function(
     # Overall statistics for generalized linear model
   } else if (is.null(term) & model_type == "glm") {
     if (full) {
-      stat_label <- dplyr::case_when(
+      stat_label <- .case_when(
         italics & identical(type, "md") ~
           paste0(
             format_chr("\u03C7", italics = italics, type = type),
@@ -220,11 +219,9 @@ format_stats.lm <- function(
     )
 
     # Build label
-    stat_label <- dplyr::case_when(
-      !italics & identical(type, "md") ~
-        "\u03B2",
-      !italics & identical(type, "latex") ~
-        "\\textbeta",
+    stat_label <- .case_when(
+      !italics & identical(type, "md") ~ "\u03B2",
+      !italics & identical(type, "latex") ~ "\\textbeta",
       italics & identical(type, "md") ~
         format_chr("\u03B2", italics = TRUE, type = "md"),
       italics & identical(type, "latex") ~

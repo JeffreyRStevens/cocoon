@@ -83,9 +83,9 @@ format_summary <- function(
     check_numeric(x)
     check_match(tendency, c("mean", "median"))
     check_match(error, c("ci", "sd", "se", "iqr"))
-    xtendency <- dplyr::case_when(
+    xtendency <- .case_when(
       identical(tendency, "mean") ~ mean(x, na.rm = TRUE),
-      identical(tendency, "median") ~ median(x, na.rm = TRUE)
+      identical(tendency, "median") ~ as.numeric(median(x, na.rm = TRUE))
     )
     xn <- sum(!is.na(x))
     stopifnot(
@@ -97,13 +97,13 @@ format_summary <- function(
     xse <- xsd / sqrt(xn)
     xci <- stats::qt(xlimit, df = (xn - 1)) * xse
     xiqr <- stats::IQR(x)
-    xlower <- dplyr::case_when(
+    xlower <- .case_when(
       identical(error, "ci") ~ xtendency - xci,
       identical(error, "sd") ~ xtendency - xsd,
       identical(error, "se") ~ xtendency - xse,
       identical(error, "iqr") ~ xtendency - xiqr
     )
-    xupper <- dplyr::case_when(
+    xupper <- .case_when(
       identical(error, "ci") ~ xtendency + xci,
       identical(error, "sd") ~ xtendency + xsd,
       identical(error, "se") ~ xtendency + xse,
@@ -144,13 +144,12 @@ format_summary <- function(
   check_match(display, c("limits", "pm", "par", "none"))
 
   # Build mean
-  unit <- dplyr::case_when(
+  unit <- .case_when(
     !is.null(units) ~ paste0(" ", units),
-    .default = ""
+    TRUE ~ ""
   )
-  mean_lab <- dplyr::case_when(
-    identical(tendlabel, "none") ~
-      "",
+  mean_lab <- .case_when(
+    identical(tendlabel, "none") ~ "",
     identical(tendency, "mean") & identical(tendlabel, "abbr") ~
       paste0(
         format_chr("M", italics = italics, type = type),
@@ -179,10 +178,9 @@ format_summary <- function(
   full_mean <- paste0(mean_lab, format_num(xtendency, digits = digits), unit)
 
   # Add error
-  error_lab <- dplyr::case_when(
+  error_lab <- .case_when(
     !errorlabel ~ "",
-    identical(error, "ci") ~
-      paste0(cilevel * 100, "% CI"),
+    identical(error, "ci") ~ paste0(cilevel * 100, "% CI"),
     identical(error, "sd") ~
       paste0(format_chr("SD", italics = italics, type = type)),
     identical(error, "se") ~
@@ -190,7 +188,7 @@ format_summary <- function(
     identical(error, "iqr") ~
       paste0(format_chr("IQR", italics = italics, type = type))
   )
-  full_error <- dplyr::case_when(
+  full_error <- .case_when(
     identical(display, "limits") ~
       paste0(
         ", ",
@@ -212,7 +210,7 @@ format_summary <- function(
         format_num(xinterval, digits = digits),
         ")"
       ),
-    .default = ""
+    TRUE ~ ""
   )
   paste0(full_mean, full_error)
 }
