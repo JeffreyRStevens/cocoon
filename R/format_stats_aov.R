@@ -57,12 +57,12 @@ format_stats.aov <- function(
 ) {
   # Validate arguments
   check_character(term)
-  check_number_whole(digits, min = 0, allow_null = TRUE)
-  check_number_whole(pdigits, min = 1, max = 5)
-  check_bool(pzero)
-  check_bool(italics)
+  rlang::check_number_whole(digits, min = 0, allow_null = TRUE)
+  rlang::check_number_whole(pdigits, min = 1, max = 5)
+  rlang::check_bool(pzero)
+  rlang::check_bool(italics)
   check_match(dfs, c("par", "sub", "none"))
-  check_string(type)
+  rlang::check_string(type)
   check_match(type, c("md", "latex"))
 
   terms <- attr(x$terms, "term.labels")

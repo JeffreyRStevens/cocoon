@@ -15,3 +15,5 @@
 ^release_checks\.md$
 ^\.vscode$
 ^[.]?air[.]toml$
+^doc$
+^Meta$

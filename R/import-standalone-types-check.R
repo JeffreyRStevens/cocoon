@@ -79,19 +79,19 @@ check_symbol <- function(
   x,
   ...,
   allow_null = FALSE,
-  arg = caller_arg(x),
-  call = caller_env()
+  arg = rlang::caller_arg(x),
+  call = rlang::caller_env()
 ) {
   if (!missing(x)) {
-    if (is_symbol(x)) {
+    if (rlang::is_symbol(x)) {
       return(invisible(NULL))
     }
-    if (allow_null && is_null(x)) {
+    if (allow_null && rlang::is_null(x)) {
       return(invisible(NULL))
     }
   }
 
-  stop_input_type(
+  rlang::stop_input_type(
     x,
     "a symbol",
     ...,
@@ -106,19 +106,19 @@ check_arg <- function(
   x,
   ...,
   allow_null = FALSE,
-  arg = caller_arg(x),
-  call = caller_env()
+  arg = rlang::caller_arg(x),
+  call = rlang::caller_env()
 ) {
   if (!missing(x)) {
-    if (is_symbol(x)) {
+    if (rlang::is_symbol(x)) {
       return(invisible(NULL))
     }
-    if (allow_null && is_null(x)) {
+    if (allow_null && rlang::is_null(x)) {
       return(invisible(NULL))
     }
   }
 
-  stop_input_type(
+  rlang::stop_input_type(
     x,
     "an argument name",
     ...,
@@ -133,19 +133,19 @@ check_call <- function(
   x,
   ...,
   allow_null = FALSE,
-  arg = caller_arg(x),
-  call = caller_env()
+  arg = rlang::caller_arg(x),
+  call = rlang::caller_env()
 ) {
   if (!missing(x)) {
-    if (is_call(x)) {
+    if (rlang::is_call(x)) {
       return(invisible(NULL))
     }
-    if (allow_null && is_null(x)) {
+    if (allow_null && rlang::is_null(x)) {
       return(invisible(NULL))
     }
   }
 
-  stop_input_type(
+  rlang::stop_input_type(
     x,
     "a defused call",
     ...,
@@ -160,19 +160,19 @@ check_environment <- function(
   x,
   ...,
   allow_null = FALSE,
-  arg = caller_arg(x),
-  call = caller_env()
+  arg = rlang::caller_arg(x),
+  call = rlang::caller_env()
 ) {
   if (!missing(x)) {
-    if (is_environment(x)) {
+    if (rlang::is_environment(x)) {
       return(invisible(NULL))
     }
-    if (allow_null && is_null(x)) {
+    if (allow_null && rlang::is_null(x)) {
       return(invisible(NULL))
     }
   }
 
-  stop_input_type(
+  rlang::stop_input_type(
     x,
     "an environment",
     ...,
@@ -187,19 +187,19 @@ check_function <- function(
   x,
   ...,
   allow_null = FALSE,
-  arg = caller_arg(x),
-  call = caller_env()
+  arg = rlang::caller_arg(x),
+  call = rlang::caller_env()
 ) {
   if (!missing(x)) {
-    if (is_function(x)) {
+    if (rlang::is_function(x)) {
       return(invisible(NULL))
     }
-    if (allow_null && is_null(x)) {
+    if (allow_null && rlang::is_null(x)) {
       return(invisible(NULL))
     }
   }
 
-  stop_input_type(
+  rlang::stop_input_type(
     x,
     "a function",
     ...,
@@ -214,19 +214,19 @@ check_closure <- function(
   x,
   ...,
   allow_null = FALSE,
-  arg = caller_arg(x),
-  call = caller_env()
+  arg = rlang::caller_arg(x),
+  call = rlang::caller_env()
 ) {
   if (!missing(x)) {
-    if (is_closure(x)) {
+    if (rlang::is_closure(x)) {
       return(invisible(NULL))
     }
-    if (allow_null && is_null(x)) {
+    if (allow_null && rlang::is_null(x)) {
       return(invisible(NULL))
     }
   }
 
-  stop_input_type(
+  rlang::stop_input_type(
     x,
     "an R function",
     ...,
@@ -242,19 +242,19 @@ check_formula <- function(
   ...,
   allow_null = FALSE,
   allow_unevaluated = FALSE,
-  arg = caller_arg(x),
-  call = caller_env()
+  arg = rlang::caller_arg(x),
+  call = rlang::caller_env()
 ) {
   if (!missing(x)) {
-    if (allow_null && is_null(x)) {
+    if (allow_null && rlang::is_null(x)) {
       return(invisible(NULL))
     }
     scoped <- if (allow_unevaluated) NULL else TRUE
-    if (is_formula(x, scoped = scoped)) {
+    if (rlang::is_formula(x, scoped = scoped)) {
       return(invisible(NULL))
     }
-    if (!allow_unevaluated && is_formula(x)) {
-      cli::cli_abort(
+    if (!allow_unevaluated && rlang::is_formula(x)) {
+      rlang::abort(
         "{.arg {arg}} must be an evaluated formula, not a defused one.",
         arg = arg,
         call = call
@@ -262,7 +262,7 @@ check_formula <- function(
     }
   }
 
-  stop_input_type(
+  rlang::stop_input_type(
     x,
     "a formula",
     ...,
@@ -283,13 +283,13 @@ check_character <- function(
   ...,
   allow_na = TRUE,
   allow_null = FALSE,
-  arg = caller_arg(x),
-  call = caller_env()
+  arg = rlang::caller_arg(x),
+  call = rlang::caller_env()
 ) {
   if (!missing(x)) {
-    if (is_character(x)) {
+    if (rlang::is_character(x)) {
       if (!allow_na && any(is.na(x))) {
-        abort(
+        rlang::abort(
           sprintf("`%s` can't contain NA values.", arg),
           arg = arg,
           call = call
@@ -304,7 +304,7 @@ check_character <- function(
     }
   }
 
-  stop_input_type(
+  rlang::stop_input_type(
     x,
     "a character vector",
     ...,
@@ -319,13 +319,13 @@ check_logical <- function(
   ...,
   allow_na = TRUE,
   allow_null = FALSE,
-  arg = caller_arg(x),
-  call = caller_env()
+  arg = rlang::caller_arg(x),
+  call = rlang::caller_env()
 ) {
   if (!missing(x)) {
-    if (is_logical(x)) {
+    if (rlang::is_logical(x)) {
       if (!allow_na && any(is.na(x))) {
-        abort(
+        rlang::abort(
           sprintf("`%s` can't contain NA values.", arg),
           arg = arg,
           call = call
@@ -333,12 +333,12 @@ check_logical <- function(
       }
       return(invisible(NULL))
     }
-    if (allow_null && is_null(x)) {
+    if (allow_null && rlang::is_null(x)) {
       return(invisible(NULL))
     }
   }
 
-  stop_input_type(
+  rlang::stop_input_type(
     x,
     "a logical vector",
     ...,

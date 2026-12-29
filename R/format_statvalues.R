@@ -101,12 +101,12 @@ format_corr <- function(x, digits, pdigits, pzero, full, italics, type, ...) {
     "Input must be a correlation object." = inherits(x, what = "htest") &&
       grepl("correlation", x$method)
   )
-  check_number_whole(digits, min = 0, allow_null = TRUE)
-  check_number_whole(pdigits, min = 1, max = 5)
-  check_bool(pzero)
-  check_bool(full)
-  check_bool(italics)
-  check_string(type)
+  rlang::check_number_whole(digits, min = 0, allow_null = TRUE)
+  rlang::check_number_whole(pdigits, min = 1, max = 5)
+  rlang::check_bool(pzero)
+  rlang::check_bool(full)
+  rlang::check_bool(italics)
+  rlang::check_string(type)
   check_match(type, c("md", "latex"))
 
   # Format numbers
@@ -345,12 +345,12 @@ format_bf <- function(
   }
 
   # Validate arguments
-  check_number_whole(digits1, min = 0, allow_null = TRUE)
-  check_number_whole(digits2, min = 0, allow_null = TRUE)
-  check_number_decimal(cutoff, min = 1, allow_null = TRUE)
-  check_bool(italics)
-  check_string(subscript)
-  check_string(type)
+  rlang::check_number_whole(digits1, min = 0, allow_null = TRUE)
+  rlang::check_number_whole(digits2, min = 0, allow_null = TRUE)
+  rlang::check_number_decimal(cutoff, min = 1, allow_null = TRUE)
+  rlang::check_bool(italics)
+  rlang::check_string(subscript)
+  rlang::check_string(type)
   check_match(type, c("md", "latex"))
 
   # Build label
@@ -461,10 +461,10 @@ format_p <- function(
 ) {
   # Check arguments
   check_numeric(x)
-  check_number_whole(digits, min = 1, max = 5, allow_null = TRUE)
-  check_bool(pzero)
-  check_bool(italics)
-  check_string(type)
+  rlang::check_number_whole(digits, min = 1, max = 5, allow_null = TRUE)
+  rlang::check_bool(pzero)
+  rlang::check_bool(italics)
+  rlang::check_string(type)
   check_match(type, c("md", "latex"))
 
   # Build label

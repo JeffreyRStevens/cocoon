@@ -46,12 +46,12 @@ format_stats.easycorrelation <- function(
   ...
 ) {
   # Validate arguments
-  check_number_whole(digits, min = 0, allow_null = TRUE)
-  check_number_whole(pdigits, min = 1, max = 5)
-  check_bool(pzero)
-  check_bool(full)
-  check_bool(italics)
-  check_string(type)
+  rlang::check_number_whole(digits, min = 0, allow_null = TRUE)
+  rlang::check_number_whole(pdigits, min = 1, max = 5)
+  rlang::check_bool(pzero)
+  rlang::check_bool(full)
+  rlang::check_bool(italics)
+  rlang::check_string(type)
   check_match(type, c("md", "latex"))
 
   if ("r" %in% names(x)) {

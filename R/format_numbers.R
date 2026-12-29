@@ -16,7 +16,7 @@
 format_num <- function(x, digits = 1, pzero = TRUE) {
   # Check arguments
   check_numeric(x)
-  check_number_whole(digits, min = 0)
+  rlang::check_number_whole(digits, min = 0)
 
   # Format number
   .case_when(
@@ -44,7 +44,7 @@ format_num <- function(x, digits = 1, pzero = TRUE) {
 format_scientific <- function(x, digits = 1, type = "md") {
   # Check arguments
   check_numeric(x)
-  check_number_whole(digits, min = 1)
+  rlang::check_number_whole(digits, min = 1)
   check_match(type, c("md", "latex"))
 
   # Format number
@@ -93,8 +93,8 @@ format_scientific <- function(x, digits = 1, type = "md") {
 #' format_chr("Hello world!", italics = FALSE)
 format_chr <- function(x, italics = TRUE, type = "md") {
   # Check arguments
-  check_string(x)
-  check_bool(italics)
+  rlang::check_string(x)
+  rlang::check_bool(italics)
   check_match(type, c("md", "latex"))
   .case_when(
     italics & type == "md" ~ paste0("_", x, "_"),
@@ -120,7 +120,7 @@ format_chr <- function(x, italics = TRUE, type = "md") {
 #' format_sub("Hello world!", type = "latex")
 format_sub <- function(subscript = NULL, type = "md") {
   # Check arguments
-  check_string(subscript, allow_null = TRUE)
+  rlang::check_string(subscript, allow_null = TRUE)
   check_match(type, c("md", "latex"))
   .case_when(
     subscript == "" ~ "",
