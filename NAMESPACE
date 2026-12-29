@@ -8,6 +8,7 @@ S3method(format_stats,htest)
 S3method(format_stats,lm)
 S3method(format_stats,lmerModLmerTest)
 S3method(format_stats,merMod)
+export(.case_when)
 export(format_bf)
 export(format_chisq)
 export(format_chr)
@@ -26,5 +27,7 @@ export(format_sub)
 export(format_summary)
 export(format_ttest)
 importFrom(lifecycle,deprecated)
-importFrom(rlang,ffi_standalone_check_number_1.0.7)
-importFrom(rlang,ffi_standalone_is_bool_1.0.7)
+importFrom(rlang,
+  ffi_standalone_check_number_1.0.7,
+  ffi_standalone_is_bool_1.0.7
+)

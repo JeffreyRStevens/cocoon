@@ -65,7 +65,7 @@ format_stats.merMod <- function(
 ) {
   # Validate arguments
   if (is.null(term)) {
-    cli::cli_abort(
+    rlang::abort(
       "No general model information is available for this type of model. Enter a term."
     )
   }
